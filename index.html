@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay Amdavadiya - Professional Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.5), 0 0 40px rgba(147, 51, 234, 0.3);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px rgba(147, 51, 234, 0.8), 0 0 20px rgba(147, 51, 234, 0.6);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(147, 51, 234, 0.3);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-neon {
+            animation: pulseNeon 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulseNeon {
+            from { box-shadow: 0 0 20px rgba(147, 51, 234, 0.5); }
+            to { box-shadow: 0 0 30px rgba(147, 51, 234, 0.8), 0 0 40px rgba(59, 130, 246, 0.5); }
+        }
+        
+        .skill-bar {
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+        
+        .skill-bar.animate {
+            width: var(--target-width);
+        }
+        
+        .typing-animation {
+            border-right: 2px solid #a855f7;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #a855f7; }
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(45deg, #6366f1, #a855f7);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(147, 51, 234, 0.5);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(to bottom, #6366f1, transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-gray-950/90 backdrop-blur-md border-b border-purple-500/20">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold neon-text text-gray-100">Jay Amdavadiya</div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="text-gray-200 hover:text-purple-300 transition-colors">Home</a>
+                    <a href="#about" class="text-gray-200 hover:text-purple-300 transition-colors">About</a>
+                    <a href="#projects" class="text-gray-200 hover:text-purple-300 transition-colors">Projects</a>
+                    <a href="#experience" class="text-gray-200 hover:text-purple-300 transition-colors">Experience</a>
+                    <a href="#leadership" class="text-gray-200 hover:text-purple-300 transition-colors">Leadership</a>
+                    <a href="#achievements" class="text-gray-200 hover:text-purple-300 transition-colors">Achievements</a>
+                    <a href="#skills" class="text-gray-200 hover:text-purple-300 transition-colors">Skills</a>
+                    <a href="#contact" class="text-gray-200 hover:text-purple-300 transition-colors">Contact</a>
+                </div>
+                <button class="md:hidden text-purple-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-20 left-20 w-72 h-72 bg-purple-500 rounded-full blur-3xl floating"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-blue-500 rounded-full blur-3xl floating" style="animation-delay: -3s;"></div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-6 z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left side - Text content -->
+                <div class="text-left">
+                    <div class="mb-6">
+                        <span class="bg-purple-500/20 text-purple-400 px-4 py-2 rounded-full text-sm font-semibold">
+                            Welcome to my portfolio
+                        </span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4 neon-text">
+                        Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Jay Amdavadiya</span>
+                    </h1>
+                    <div class="text-xl md:text-2xl mb-6 text-gray-300 typing-animation" id="typing-text">
+                        Commerce Graduate
+                    </div>
+                    <p class="text-lg text-gray-200 mb-8 leading-relaxed max-w-lg">
+                        A 25-year-old PGDM student and commerce professional with 5+ years of experience in supply chain management, digital marketing, and ERP systems. Passionate about driving business growth through innovative solutions.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <a href="#contact" class="bg-gradient-to-r from-blue-600 to-purple-600 px-8 py-4 rounded-full text-lg font-semibold neon-glow hover:scale-105 transition-transform text-center">
+                            Get In Touch
+                        </a>
+                        <a href="#about" class="border-2 border-purple-500 px-8 py-4 rounded-full text-lg font-semibold hover:bg-purple-500/20 transition-colors text-center">
+                            Learn More
+                        </a>
+                    </div>
+                    <!-- Quick stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-purple-500/20">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-400">5+</div>
+                            <div class="text-sm text-gray-300">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-400">4+</div>
+                            <div class="text-sm text-gray-300">Certifications</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-400">10+</div>
+                            <div class="text-sm text-gray-300">Projects</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right side - Profile image and highlights -->
+                <div class="text-center md:text-right">
+                    <div class="relative inline-block">
+                        <div class="w-80 h-80 mx-auto bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center neon-glow floating">
+                            <div class="text-9xl">👨‍💼</div>
+                        </div>
+                        <!-- Floating badges -->
+                        <div class="absolute -top-4 -left-4 bg-gray-900 border border-blue-500/50 rounded-lg px-3 py-2 text-sm font-semibold text-blue-300">
+                            SAP B1 Expert
+                        </div>
+                        <div class="absolute top-1/2 -right-8 bg-gray-900 border border-purple-500/50 rounded-lg px-3 py-2 text-sm font-semibold text-purple-300">
+                            PGDM Student
+                        </div>
+                        <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-900 border border-green-500/50 rounded-lg px-3 py-2 text-sm font-semibold text-green-300">
+                            Supply Chain Pro
+                        </div>
+                    </div>
+                    
+                    <!-- Key skills highlight -->
+                    <div class="mt-8 space-y-3">
+                        <div class="flex items-center justify-center md:justify-end">
+                            <div class="bg-gray-900/70 backdrop-blur-sm border border-purple-500/20 rounded-lg px-4 py-2 flex items-center space-x-3">
+                                <div class="text-2xl">🔗</div>
+                                <span class="text-gray-200">Supply Chain Management</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center md:justify-end">
+                            <div class="bg-gray-900/70 backdrop-blur-sm border border-blue-500/20 rounded-lg px-4 py-2 flex items-center space-x-3">
+                                <div class="text-2xl">📱</div>
+                                <span class="text-gray-200">Digital Marketing</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center md:justify-end">
+                            <div class="bg-gray-900/70 backdrop-blur-sm border border-green-500/20 rounded-lg px-4 py-2 flex items-center space-x-3">
+                                <div class="text-2xl">💻</div>
+                                <span class="text-gray-200">ERP Systems</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 neon-text">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 text-purple-400">Professional Profile</h3>
+                    <p class="text-lg text-gray-200 mb-6 leading-relaxed">
+                        I'm Jay Amdavadiya, a 25-year-old commerce graduate currently pursuing PGDM at GIMS, Greater Noida. 
+                        With a strong foundation in business principles and growing expertise in supply chain management and 
+                        digital marketing, my academic journey has equipped me with comprehensive knowledge of commerce and 
+                        advanced management practices.
+                    </p>
+                    <p class="text-lg text-gray-200 mb-6 leading-relaxed">
+                        I'm passionate about understanding global supply chain dynamics and leveraging digital marketing 
+                        channels to drive business growth. My continuous learning approach keeps me updated with the latest 
+                        industry trends and best practices.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20">
+                            <div class="text-2xl font-bold text-blue-400">25</div>
+                            <div class="text-gray-300">Years Old</div>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20">
+                            <div class="text-2xl font-bold text-purple-400">4+</div>
+                            <div class="text-gray-300">Certifications</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-2xl font-bold mb-6 text-purple-400">Personal Details</h4>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20">
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">👤</div>
+                                <div>
+                                    <h5 class="font-bold text-blue-400">Full Name</h5>
+                                    <p class="text-gray-200">Jay Amdavadiya</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20">
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">🎂</div>
+                                <div>
+                                    <h5 class="font-bold text-blue-400">Age</h5>
+                                    <p class="text-gray-200">25 Years</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20">
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">⚧️</div>
+                                <div>
+                                    <h5 class="font-bold text-blue-400">Gender</h5>
+                                    <p class="text-gray-200">Male</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20">
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">🎓</div>
+                                <div>
+                                    <h5 class="font-bold text-blue-400">Education</h5>
+                                    <p class="text-gray-200">PGDM Student (B.Com Graduate)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Projects Section -->
+    <section id="projects" class="py-20 px-6 bg-gray-950">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 neon-text">Academic Projects</h2>
+            <div class="grid md:grid-cols-1 gap-8">
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex items-start mb-4">
+                        <div class="text-4xl mr-4">🤖</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400 mb-2">AI & Employment Trends – Impact of AI on Jobs</h3>
+                            <ul class="text-gray-200 space-y-2">
+                                <li>• Conducted secondary research to analyse how AI adoption is reshaping job roles and skills demand</li>
+                                <li>• Highlighted industry-wise impact and proposed strategies for workforce adaptability</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex items-start mb-4">
+                        <div class="text-4xl mr-4">👥</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400 mb-2">HR Sensitivity Role Play – Interviewing a Candidate with Disability</h3>
+                            <ul class="text-gray-200 space-y-2">
+                                <li>• Simulated an inclusive HR interview process to understand challenges and best practices</li>
+                                <li>• Gained insights on diversity hiring and empathetic communication in recruitment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex items-start mb-4">
+                        <div class="text-4xl mr-4">📊</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400 mb-2">SCM Analysis – Presentation on Supply Chain Drivers</h3>
+                            <ul class="text-gray-200 space-y-2">
+                                <li>• Presented on key supply chain drivers such as facilities, inventory, and transportation</li>
+                                <li>• Explained how each driver impacts cost, service level, and overall supply chain efficiency</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-6 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-8 neon-text">Professional Experience</h2>
+            <p class="text-center text-xl text-purple-400 mb-16">A journey of 5 years in excellence - 4 years 11 months</p>
+            <div class="space-y-8">
+                <div class="timeline-item bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400">Assistant Commercial</h3>
+                            <p class="text-xl text-blue-400">Fairchem Organics Limited, Ahmedabad</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <span class="bg-purple-500/20 px-3 py-1 rounded-full text-sm">September 2021 - June 2024</span>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-green-400 mb-2">🏭 Inventory Management & Efficiency</h4>
+                            <ul class="text-gray-300 space-y-1 text-sm">
+                                <li>• Increased raw material stock from 5,000 MT to 10,000 MT for smoother production</li>
+                                <li>• Reduced paper use and storage costs by digitizing all records</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-blue-400 mb-2">💻 SAP B1 Implementation</h4>
+                            <ul class="text-gray-300 space-y-1 text-sm">
+                                <li>• First in RMP team to adopt SAP B1, replacing manual work with digital tracking</li>
+                                <li>• Improved accuracy and speed of entries, cutting manual errors</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-cyan-400 mb-2">🚚 Logistics & Documentation</h4>
+                            <ul class="text-gray-300 space-y-1 text-sm">
+                                <li>• Managed GRPO, freight deduction, and weighbridge checks with 100% accuracy</li>
+                                <li>• Handled all import paperwork, saving delays and ensuring on-time deliveries</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-red-400 mb-2">🆘 Emergency Support & Reliability</h4>
+                            <ul class="text-gray-300 space-y-1 text-sm">
+                                <li>• Only employee to support raw material release during holidays/emergencies</li>
+                                <li>• Ensured zero downtime in critical situations by staying available always</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400">Back Office and Sales</h3>
+                            <p class="text-xl text-blue-400">H2O Property Solutions, Ahmedabad</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <span class="bg-purple-500/20 px-3 py-1 rounded-full text-sm">December 2018 - March 2021</span>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-green-400 mb-2">📱 Digital Marketing & Lead Generation</h4>
+                            <ul class="text-gray-300 space-y-1 text-sm">
+                                <li>• Boosted online leads by 85% using digital tools, shifting focus from referrals</li>
+                                <li>• Made online platforms the main source of sales revenue</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-blue-400 mb-2">📋 Administrative & Office Operations</h4>
+                            <ul class="text-gray-300 space-y-1 text-sm">
+                                <li>• Managed records, expenses, and daily admin tasks to keep office running smoothly</li>
+                                <li>• Ensured discipline and organized operations for better team efficiency</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-cyan-400 mb-2">🏠 Sales Transition & Client Handling</h4>
+                            <ul class="text-gray-300 space-y-1 text-sm">
+                                <li>• Promoted to Sales Executive; managed residential and commercial rental deals</li>
+                                <li>• Conducted client meetings, showings, and closed multiple property agreements</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-purple-400 mb-2">🔄 Cross-Functional Experience</h4>
+                            <ul class="text-gray-300 space-y-1 text-sm">
+                                <li>• Gained hands-on experience in both backend support and direct sales</li>
+                                <li>• Balanced office responsibilities while driving revenue through active selling</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400">Live Project - NEOME (ERP Implementation)</h3>
+                            <p class="text-xl text-blue-400">Opulence Business Solutions Pvt. Ltd.</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <span class="bg-green-500/20 px-3 py-1 rounded-full text-sm">Live Project</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-yellow-400 mb-2">🎯 4P Analysis & Brand Promotion</h4>
+                        <ul class="text-gray-300 space-y-2">
+                            <li>• Led the operational structuring and flow design of NEOME, an internal ERP platform, to streamline task management across departments</li>
+                            <li>• Integrated AI-assisted flowcharts to map roles, automate task routing, and improve execution clarity</li>
+                            <li>• Collaborated with leadership to ensure alignment between platform features and strategic goals</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 px-6 bg-gray-950">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 neon-text">Academic Record</h2>
+            <div class="space-y-8">
+                <div class="timeline-item bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400">Post Graduate Diploma in Management (PGDM)</h3>
+                            <p class="text-xl text-blue-400">GIMS, Greater Noida</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <span class="bg-green-500/20 px-3 py-1 rounded-full text-sm">Currently Pursuing</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="text-3xl font-bold text-green-400 mr-4">In Progress</div>
+                        <div class="flex-1 bg-gray-700 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-green-500 to-blue-500 h-3 rounded-full animate-pulse" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400">Bachelor of Commerce (B.Com)</h3>
+                            <p class="text-xl text-blue-400">Gujarat University</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <span class="bg-purple-500/20 px-3 py-1 rounded-full text-sm">2021</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="text-3xl font-bold text-green-400 mr-4">70%</div>
+                        <div class="flex-1 bg-gray-700 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-green-500 to-blue-500 h-3 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400">Higher Secondary (Class XII)</h3>
+                            <p class="text-xl text-blue-400">Board of Gujarat</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <span class="bg-purple-500/20 px-3 py-1 rounded-full text-sm">2018</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="text-3xl font-bold text-blue-400 mr-4">85%</div>
+                        <div class="flex-1 bg-gray-700 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-purple-400">Secondary (Class X)</h3>
+                            <p class="text-xl text-blue-400">Board of Gujarat</p>
+                        </div>
+                        <div class="text-gray-400 mt-2 md:mt-0">
+                            <span class="bg-purple-500/20 px-3 py-1 rounded-full text-sm">2016</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="text-3xl font-bold text-purple-400 mr-4">63%</div>
+                        <div class="flex-1 bg-gray-700 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full" style="width: 63%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 neon-text">Skills & Expertise</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 text-purple-400">Core Competencies</h3>
+                    <div class="space-y-6">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">SAP B1 & ERP Systems</span>
+                                <span class="text-blue-400">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Supply Chain Management</span>
+                                <span class="text-blue-400">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Digital Marketing & Lead Generation</span>
+                                <span class="text-blue-400">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Inventory & Logistics Management</span>
+                                <span class="text-blue-400">88%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full" data-width="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Market Research & Analysis</span>
+                                <span class="text-blue-400">82%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full" data-width="82"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Video Creation & Editing</span>
+                                <span class="text-blue-400">78%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full" data-width="78"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 text-purple-400">Professional Skills</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20 text-center card-hover">
+                            <div class="text-3xl mb-2">💻</div>
+                            <h4 class="font-bold text-purple-400">SAP B1 Expert</h4>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20 text-center card-hover">
+                            <div class="text-3xl mb-2">📦</div>
+                            <h4 class="font-bold text-purple-400">Inventory Control</h4>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20 text-center card-hover">
+                            <div class="text-3xl mb-2">🚚</div>
+                            <h4 class="font-bold text-purple-400">Logistics</h4>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20 text-center card-hover">
+                            <div class="text-3xl mb-2">📱</div>
+                            <h4 class="font-bold text-purple-400">Digital Marketing</h4>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20 text-center card-hover">
+                            <div class="text-3xl mb-2">🆘</div>
+                            <h4 class="font-bold text-purple-400">Emergency Support</h4>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20 text-center card-hover">
+                            <div class="text-3xl mb-2">🏠</div>
+                            <h4 class="font-bold text-purple-400">Sales & Client Relations</h4>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20 text-center card-hover">
+                            <div class="text-3xl mb-2">🎨</div>
+                            <h4 class="font-bold text-purple-400">Canva Design</h4>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20 text-center card-hover">
+                            <div class="text-3xl mb-2">🎬</div>
+                            <h4 class="font-bold text-purple-400">Video Editing</h4>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20 text-center card-hover">
+                            <div class="text-3xl mb-2">🤝</div>
+                            <h4 class="font-bold text-purple-400">Negotiation</h4>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-lg border border-purple-500/20 text-center card-hover">
+                            <div class="text-3xl mb-2">📋</div>
+                            <h4 class="font-bold text-purple-400">MS Office</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Positions of Responsibility Section -->
+    <section id="leadership" class="py-20 px-6 bg-gray-950">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 neon-text">Positions of Responsibility</h2>
+            <div class="space-y-6">
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-4">🚀</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-purple-400">Volunteer, I-Ignition – Intercollege Entrepreneurship Competition</h3>
+                                <p class="text-blue-400">GIMS, Greater Noida</p>
+                            </div>
+                        </div>
+                        <span class="bg-purple-500/20 px-3 py-1 rounded-full text-sm text-purple-400 mt-2 md:mt-0">2024</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-4">👥</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-purple-400">Coordinator, Entrepreneur Club & Finance Club</h3>
+                                <p class="text-blue-400">GIMS</p>
+                            </div>
+                        </div>
+                        <span class="bg-purple-500/20 px-3 py-1 rounded-full text-sm text-purple-400 mt-2 md:mt-0">2024</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-4">🎯</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-purple-400">Coordinator, Entrepreneurship Bootcamp – Venture-I 1.0</h3>
+                                <p class="text-blue-400">GIMS</p>
+                            </div>
+                        </div>
+                        <span class="bg-purple-500/20 px-3 py-1 rounded-full text-sm text-purple-400 mt-2 md:mt-0">2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extra-Curricular Achievements Section -->
+    <section id="achievements" class="py-20 px-6 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 neon-text">Extra-Curricular Achievements</h2>
+            <div class="space-y-6">
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-4">🎪</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-purple-400">Organizer, Brand Blitz and Bid Bazaar (E-Auction)</h3>
+                                <p class="text-gray-300">Led end-to-end event planning and execution</p>
+                            </div>
+                        </div>
+                        <span class="bg-green-500/20 px-3 py-1 rounded-full text-sm text-green-400 mt-2 md:mt-0">2025</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-4">🚶‍♂️</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-purple-400">Coordinator, Farewell Ramp Walk</h3>
+                                <p class="text-gray-300">Managed participants, choreography, and overall event flow</p>
+                            </div>
+                        </div>
+                        <span class="bg-green-500/20 px-3 py-1 rounded-full text-sm text-green-400 mt-2 md:mt-0">2025</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-4">🏆</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-purple-400">Runner-Up, Intercollege Business Competition</h3>
+                                <p class="text-gray-300">IMS Ghaziabad</p>
+                            </div>
+                        </div>
+                        <span class="bg-yellow-500/20 px-3 py-1 rounded-full text-sm text-yellow-400 mt-2 md:mt-0">2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-20 px-6 bg-gray-950">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 neon-text">Certifications</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <div class="bg-gray-800 rounded-xl overflow-hidden border border-purple-500/20 card-hover">
+                    <div class="h-32 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <div class="text-5xl">🔗</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-purple-400">Supply Chain Principles</h3>
+                        <p class="text-gray-400 mb-4">Comprehensive understanding of supply chain fundamentals and best practices</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-sm">2025</span>
+                            <div class="text-green-400 font-semibold">✓ Certified</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-xl overflow-hidden border border-purple-500/20 card-hover">
+                    <div class="h-32 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                        <div class="text-5xl">🌍</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-purple-400">Supply Chain Management: Be Global</h3>
+                        <p class="text-gray-400 mb-4">Advanced certification in global supply chain management strategies</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full text-sm">2025</span>
+                            <div class="text-green-400 font-semibold">✓ Certified</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-xl overflow-hidden border border-purple-500/20 card-hover">
+                    <div class="h-32 bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                        <div class="text-5xl">📱</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-purple-400">Customer Understanding & Digital Marketing</h3>
+                        <p class="text-gray-400 mb-4">Expertise in customer behavior analysis and digital marketing channels</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full text-sm">2024</span>
+                            <div class="text-green-400 font-semibold">✓ Certified</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-xl overflow-hidden border border-purple-500/20 card-hover">
+                    <div class="h-32 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                        <div class="text-5xl">💻</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-purple-400">CCC & Diploma in Computer Application</h3>
+                        <p class="text-gray-400 mb-4">Foundation in computer applications and digital literacy</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-sm">2016</span>
+                            <div class="text-green-400 font-semibold">✓ Certified</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-gray-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-8 neon-text">Get In Touch</h2>
+            <p class="text-xl text-gray-300 mb-12">
+                Let's connect and explore opportunities in supply chain management and digital marketing
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 pulse-neon">
+                    <div class="text-4xl mb-4">📧</div>
+                    <h3 class="text-xl font-bold mb-2 text-purple-400">Email</h3>
+                    <p class="text-gray-400">jayparekh855@gmail.com</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 pulse-neon">
+                    <div class="text-4xl mb-4">💼</div>
+                    <h3 class="text-xl font-bold mb-2 text-purple-400">LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/jay-amdavadiya-1b6537215/" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors underline">linkedin.com/in/jay-amdavadiya-1b6537215/</a>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl border border-purple-500/20 pulse-neon">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold mb-2 text-purple-400">Phone</h3>
+                    <p class="text-gray-400">+91 9157084347</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="mailto:jayparekh855@gmail.com?subject=Professional Inquiry&body=Hi Jay,%0D%0A%0D%0AI would like to connect with you regarding..." class="bg-gradient-to-r from-blue-600 to-purple-600 px-8 py-4 rounded-full text-lg font-semibold neon-glow hover:scale-105 transition-transform text-center text-white no-underline">
+                    Send Message
+                </a>
+                <a href="tel:+919157084347" class="border-2 border-purple-500 px-8 py-4 rounded-full text-lg font-semibold hover:bg-purple-500/20 transition-colors text-center text-white no-underline">
+                    Schedule Call
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-8 px-6 border-t border-purple-500/20">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="text-2xl font-bold neon-text mb-4 md:mb-0">Jay Amdavadiya</div>
+            <div class="flex space-x-6">
+                <a href="https://www.linkedin.com/in/jay-amdavadiya-1b6537215/" target="_blank" class="text-gray-400 hover:text-purple-400 transition-colors">LinkedIn</a>
+                <a href="mailto:jayparekh855@gmail.com" class="text-gray-400 hover:text-purple-400 transition-colors">Email</a>
+                <a href="tel:+919157084347" class="text-gray-400 hover:text-purple-400 transition-colors">Phone</a>
+                <a href="https://wa.me/919157084347" target="_blank" class="text-gray-400 hover:text-purple-400 transition-colors">WhatsApp</a>
+            </div>
+        </div>
+        <div class="text-center mt-6 text-gray-500">
+            © 2024 Jay Amdavadiya. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Skill bars animation
+        const skillBars = document.querySelectorAll('.skill-bar');
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillBar = entry.target;
+                    const width = skillBar.getAttribute('data-width');
+                    skillBar.style.setProperty('--target-width', width + '%');
+                    skillBar.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        skillBars.forEach(bar => {
+            skillObserver.observe(bar);
+        });
+
+        // Typing animation
+        const typingText = document.getElementById('typing-text');
+        const titles = ['PGDM Student', 'Commerce Graduate', 'SAP B1 Expert', 'Supply Chain Professional', 'Digital Marketing Specialist', 'ERP Implementation Lead'];
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeWriter() {
+            const currentTitle = titles[titleIndex];
+            
+            if (isDeleting) {
+                typingText.textContent = currentTitle.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentTitle.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentTitle.length) {
+                setTimeout(() => isDeleting = true, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                titleIndex = (titleIndex + 1) % titles.length;
+            }
+
+            const speed = isDeleting ? 100 : 200;
+            setTimeout(typeWriter, speed);
+        }
+
+        // Start typing animation
+        setTimeout(typeWriter, 1000);
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-slate-900/95');
+            } else {
+                nav.classList.remove('bg-slate-900/95');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9724205fa6373a7b',t:'MTc1NTcxNjM1Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
